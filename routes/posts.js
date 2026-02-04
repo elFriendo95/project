@@ -5,6 +5,7 @@ let posts = [
   { id: 2, title: "Post Two" },
   { id: 3, title: "Post Three" },
 ];
+
 //get all posts
 router.get("/", (req, res) => {
   const limit = parseInt(req.query.limit);
