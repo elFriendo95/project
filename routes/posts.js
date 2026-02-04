@@ -1,9 +1,9 @@
 import express from "express";
 const router = express.Router();
 let posts = [
-  { id: 1, post: "Post One" },
-  { id: 2, post: "Post Two" },
-  { id: 3, post: "Post Three" },
+  { id: 1, title: "Post One" },
+  { id: 2, title: "Post Two" },
+  { id: 3, title: "Post Three" },
 ];
 //get all posts
 router.get("/", (req, res) => {
@@ -25,4 +25,44 @@ router.get("/:id", (req, res) => {
   }
   res.status(200).json(post);
 });
+//create new post
+router.post("/", (req, res) => {
+  // console.log(req.body);
+  const newPost = {
+    id: posts.length + 1,
+    title: req.body.title,
+  };
+  if (!newPost.title) {
+    return res.status(400).json({ message: "Please include a title" });
+  }
+  posts.push(newPost);
+  res.status(201).json(posts);
+});
+//update post
+router.put("/:id", (req, res) => {
+  const id = parseInt(req.params.id);
+  const post = posts.find((post) => post.id === id);
+  if (!post) {
+    return res
+      .status(404)
+      .json({ msg: `A post with id of ${id} was not found` });
+  }
+  post.title = req.body.title;
+  res.status(200).json(posts);
+});
+//delete post
+router.delete("/:id", (req, res) => {
+  const id = parseInt(req.params.id);
+  const post = posts.find((post) => post.id === id);
+  if (!post) {
+    return res
+      .status(404)
+      .json({ msg: `A post with id of ${id} was not found` });
+  }
+  posts = posts.filter((post) => {
+    return post.id !== id;
+  });
+  res.status(200).json(posts);
+});
 export default router;
+//questions how do these hooks like app.post work
